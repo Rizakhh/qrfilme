@@ -267,32 +267,6 @@
     });
   }
 
-  var possibilityLayout = document.querySelector('#possibility-layout');
-  var possibilityGrid = document.querySelector('#possibility-grid');
-
-  if (possibilityLayout && possibilityGrid) {
-    possibilityLayout.value = possibilityGrid.dataset.layout;
-    possibilityLayout.closest('.possibility-toolbar').hidden = false;
-    possibilityLayout.addEventListener('change', function () {
-      possibilityGrid.dataset.layout = possibilityLayout.value;
-    });
-  }
-
-  var stepsToolbar = document.querySelector('.steps-toolbar');
-  var stepsGrid = document.querySelector('#steps-grid');
-
-  if (stepsToolbar && stepsGrid) {
-    var stepsButtons = stepsToolbar.querySelectorAll('[data-steps-layout]');
-    stepsToolbar.hidden = false;
-    stepsButtons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        stepsGrid.dataset.layout = button.dataset.stepsLayout;
-        stepsButtons.forEach(function (option) {
-          option.setAttribute('aria-pressed', String(option === button));
-        });
-      });
-    });
-  }
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealItems = document.querySelectorAll('.reveal');

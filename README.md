@@ -66,7 +66,7 @@ O endereço configurado para o GitHub Pages é `https://rizakhh.github.io/qrfilm
 
 | Asset | Uso |
 | --- | --- |
-| `img/logo.png` | Cabeçalho, bloco editorial, rodapé e metadado social |
+| `img/logo.png` | PNG original com transparência, usado no cabeçalho, rodapé, favicon e metadado social, sem filtros de cor |
 | `img/qrfilme-qrcode.svg` | QR Code principal e chamada final |
 | `img/logospnab.PNG` | Créditos institucionais do rodapé |
 | `img/lai1.jpg` | Primeira foto do carrossel de Lai Costa |

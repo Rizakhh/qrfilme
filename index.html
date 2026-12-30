@@ -61,19 +61,16 @@
   <body>
     <svg class="logo-filter-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       <defs>
-        <filter id="logo-white-transparent" color-interpolation-filters="sRGB">
-          <feColorMatrix in="SourceGraphic" type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 6" result="whiteMask" />
-          <feComposite in="SourceGraphic" in2="whiteMask" operator="in" />
-        </filter>
         <filter id="partner-dark-background" color-interpolation-filters="sRGB">
-          <feColorMatrix in="SourceGraphic" type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 6" result="backgroundMask" />
-          <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -4 -4 -4 0 2" result="lightInk" />
+          <feComponentTransfer in="SourceGraphic" result="darkChannels">
+            <feFuncR type="discrete" tableValues="0 1 1 1 1 1 1 1" />
+            <feFuncG type="discrete" tableValues="0 1 1 1 1 1 1 1" />
+            <feFuncB type="discrete" tableValues="0 1 1 1 1 1 1 1" />
+          </feComponentTransfer>
+          <feColorMatrix in="darkChannels" type="matrix"
+            values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 -1 -1 0 1" result="lightInk" />
           <feComposite in="lightInk" in2="SourceGraphic" operator="over" result="coloredLogo" />
-          <feComposite in="coloredLogo" in2="backgroundMask" operator="in" result="transparentLogo" />
-          <feComposite in="transparentLogo" in2="SourceAlpha" operator="in" />
+          <feComposite in="coloredLogo" in2="SourceAlpha" operator="in" />
         </filter>
       </defs>
     </svg>
@@ -223,9 +220,10 @@
         id="sobre"
         aria-labelledby="sobre-title"
       >
-        <div class="container about-grid">
-          <div class="section-intro reveal">
-            <p class="eyebrow">[ 01 ] Sobre o projeto</p>
+        <div class="container">
+          <p class="eyebrow">[ 01 ] Sobre o projeto</p>
+          <div class="about-grid">
+            <div class="section-intro reveal">
             <h2 id="sobre-title">Um curso que<br /><em>mora na rua.</em></h2>
           </div>
           <div class="about-copy reveal">
@@ -257,6 +255,7 @@
               para te fornecer uma experiência clara e imersiva.
             </p>
           </div>
+          </div>
         </div>
       </section>
 
@@ -266,9 +265,10 @@
         aria-labelledby="para-quem-title"
       >
         <div class="container">
-          <div class="section-heading split-heading reveal">
-            <div>
-              <p class="eyebrow eyebrow-light">[ 02 ] Para quem é</p>
+          <div class="section-heading audience-heading reveal">
+            <p class="eyebrow eyebrow-light">[ 02 ] Para quem é</p>
+            <div class="split-heading">
+              <div>
               <h2 id="para-quem-title">
                 Comece de onde<br /><em>você está.</em>
               </h2>
@@ -276,6 +276,7 @@
             <div class="audience-intro">
               <p>O QR Filme foi pensado para quem deseja aprender audiovisual de forma prática, acessível e sem complicação.</p>
               <p>Não importa se você nunca gravou um vídeo ou se já produz conteúdo. Os episódios apresentam diferentes aspectos do universo audiovisual de maneira simples, despertando a curiosidade e mostrando que esse conhecimento pode transformar ideias em projetos reais.</p>
+              </div>
             </div>
           </div>
           <ul class="card-grid audience-grid">
@@ -326,25 +327,21 @@
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow">[ 03 ] O que você será capaz de criar?</p>
-            <h2 id="criar-title">Ideias que saem<br /><em>do papel.</em></h2>
-            <p>
-              Ao longo dos episódios, você desenvolverá uma nova forma de olhar
-              para o audiovisual e entenderá como ele pode fazer parte do seu cotidiano.
-            </p>
-            <p>
-              O conhecimento adquirido poderá ser aplicado em diferentes contextos,
-              permitindo que cada pessoa dê vida às suas próprias ideias e projetos.
-            </p>
+            <div class="create-heading-grid">
+              <h2 id="criar-title">Ideias que saem<br /><em>do papel.</em></h2>
+              <div class="create-intro">
+                <p>
+                  Ao longo dos episódios, você desenvolverá uma nova forma de olhar
+                  para o audiovisual e entenderá como ele pode fazer parte do seu cotidiano.
+                </p>
+                <p>
+                  O conhecimento adquirido poderá ser aplicado em diferentes contextos,
+                  permitindo que cada pessoa dê vida às suas próprias ideias e projetos.
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="possibility-toolbar" hidden>
-            <label for="possibility-layout">Comparar layouts</label>
-            <select id="possibility-layout" aria-controls="possibility-grid">
-              <option value="rows">Faixas sem ícones</option>
-              <option value="visual">Cards com ícones</option>
-              <option value="original">Grade original</option>
-            </select>
-          </div>
-          <div id="possibility-grid" class="possibility-grid" data-layout="rows">
+          <div id="possibility-grid" class="possibility-grid">
             <article class="possibility reveal">
               <svg class="possibility-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M3 5h18v14H3z M10 9l5 3-5 3z" />
@@ -536,12 +533,7 @@
             <p class="eyebrow">[ 05 ] Como funciona</p>
             <h2 id="como-title">Quatro passos. Zero burocracia.</h2>
           </div>
-          <div class="possibility-toolbar steps-toolbar" role="group" aria-label="Comparar layouts de Como funciona" hidden>
-            <button type="button" data-steps-layout="cards" aria-controls="steps-grid" aria-pressed="true">Cards</button>
-            <button type="button" data-steps-layout="tiles" aria-controls="steps-grid" aria-pressed="false">Painéis</button>
-            <button type="button" data-steps-layout="timeline" aria-controls="steps-grid" aria-pressed="false">Percurso</button>
-          </div>
-          <ol id="steps-grid" class="steps-grid" data-layout="cards" role="list">
+          <ol id="steps-grid" class="steps-grid" role="list">
             <li class="step reveal">
               <div class="step-meta">
                 <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -602,9 +594,10 @@
         aria-labelledby="access-title"
       >
         <div class="container">
-          <div class="section-heading split-heading reveal">
-            <div>
-              <p class="eyebrow">[ 06 ] Acessibilidade</p>
+          <div class="section-heading access-heading reveal">
+            <p class="eyebrow">[ 06 ] Acessibilidade</p>
+            <div class="split-heading">
+              <div>
               <h2 id="access-title">
                 Para todos os ouvidos.<br /><em>Para todos os olhares.</em>
               </h2>
@@ -615,6 +608,7 @@
               conhecimento.
             </p>
           </div>
+            </div>
           <div class="access-grid">
             <article class="access-card reveal">
               <span class="access-symbol" aria-hidden="true">◉</span>
@@ -696,9 +690,10 @@
         id="onde-encontrar"
         aria-labelledby="locations-title"
       >
-        <div class="container locations-inner">
-          <div class="reveal">
-            <p class="eyebrow eyebrow-light">[ 08 ] Onde encontrar</p>
+        <div class="container">
+          <p class="eyebrow eyebrow-light">[ 08 ] Onde encontrar</p>
+          <div class="locations-inner">
+            <div class="reveal">
             <h2 id="locations-title">
               QR Codes espalhados<br /><em>pela cidade.</em>
             </h2>
@@ -742,6 +737,7 @@
               <strong>Espaços culturais</strong>
             </li>
           </ul>
+          </div>
         </div>
       </section>
 
