@@ -59,6 +59,24 @@
     </script>
   </head>
   <body>
+    <svg class="logo-filter-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="logo-white-transparent" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 6" result="whiteMask" />
+          <feComposite in="SourceGraphic" in2="whiteMask" operator="in" />
+        </filter>
+        <filter id="partner-dark-background" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 6" result="backgroundMask" />
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -4 -4 -4 0 2" result="lightInk" />
+          <feComposite in="lightInk" in2="SourceGraphic" operator="over" result="coloredLogo" />
+          <feComposite in="coloredLogo" in2="backgroundMask" operator="in" result="transparentLogo" />
+          <feComposite in="transparentLogo" in2="SourceAlpha" operator="in" />
+        </filter>
+      </defs>
+    </svg>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="site-header" id="inicio">

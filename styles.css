@@ -333,7 +333,8 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   html.js .reveal { opacity: 1; transform: none; }
 }
 
-/* Dark theme keeps light backplates for the brand artwork and QR codes. */
+/* Remove only the near-white image background, preserving logo colors. */
+.logo-filter-definitions { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --dark-base: #071f20;
@@ -359,8 +360,13 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 [data-theme="dark"] :is(.site-nav a:hover, .footer-links a:hover) { color: var(--yellow); }
 [data-theme="dark"] :is(.site-nav .nav-cta, .mobile-listen) { color: #081f20; }
 [data-theme="dark"] .site-nav .nav-cta:hover { color: var(--yellow); }
-[data-theme="dark"] .brand { background: var(--cream); }
-[data-theme="dark"] .footer-bottom img { background: var(--cream); mix-blend-mode: normal; }
+[data-theme="dark"] :is(.brand, .footer-brand) { background: transparent; }
+[data-theme="dark"] :is(.brand img, .footer-brand img, .footer-bottom img) {
+  background: transparent;
+  filter: url("#logo-white-transparent");
+  mix-blend-mode: normal;
+}
+[data-theme="dark"] .footer-bottom img { filter: url("#partner-dark-background"); }
 [data-theme="dark"] .final-call::before { opacity: .12; }
 
 @media print {
